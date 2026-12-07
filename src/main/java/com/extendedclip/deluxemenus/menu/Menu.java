@@ -414,8 +414,6 @@ public class Menu {
 
             final boolean updatePlaceholders = update;
 
-            holder.getMenu().map(Menu::options).map(MenuOptions::guiOpenCommands).ifPresent(commands -> executeCommands(plugin, viewer, commands, holder));
-
             scheduler.runTask(viewer, () -> {
                 if (options.refresh()) {
                     holder.startRefreshTask();
@@ -427,6 +425,7 @@ public class Menu {
 
                 viewer.openInventory(inventory);
                 menuHolders.add(holder);
+                holder.getMenu().map(Menu::options).map(MenuOptions::guiOpenCommands).ifPresent(commands -> executeCommands(plugin, viewer, commands, holder));
 
                 if (updatePlaceholders) {
                     holder.startUpdatePlaceholdersTask();
