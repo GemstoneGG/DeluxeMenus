@@ -299,7 +299,7 @@ public interface TaskScheduler {
             try {
                 completableFuture.complete(task.call());
             } catch (Exception e) {
-                throw new RuntimeException(e);
+                completableFuture.completeExceptionally(e);
             }
         });
         return completableFuture;
