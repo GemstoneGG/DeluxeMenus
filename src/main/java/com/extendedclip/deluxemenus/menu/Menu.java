@@ -215,7 +215,7 @@ public class Menu {
         }
 
         menuHolders.remove(holder);
-        lastOpenedMenus.put(player.getUniqueId(), holder.getMenu().orElse(null));
+        holder.getMenu().ifPresentOrElse(menu -> lastOpenedMenus.put(player.getUniqueId(), menu), () -> lastOpenedMenus.remove(player.getUniqueId()));
 
         if (close) {
             final TaskScheduler scheduler = plugin.getScheduler();
