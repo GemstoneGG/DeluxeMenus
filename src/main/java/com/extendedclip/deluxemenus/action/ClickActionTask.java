@@ -100,7 +100,13 @@ public class ClickActionTask extends UniversalRunnable {
             case PLAYER_COMMAND_EVENT -> player.chat("/" + executable);
             case PLACEHOLDER -> holder.ifPresent(it -> it.setPlaceholders(executable));
             case CHAT -> player.chat(executable);
-            case CONSOLE -> scheduler.runTask(() -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), executable));
+            case CONSOLE -> {
+                if (scheduler.isGlobalThread()) {
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), executable);
+                } else {
+                    scheduler.runTask(() -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), executable));
+                }
+            }
             case MINI_MESSAGE -> player.sendMessage(MiniMessage.miniMessage().deserialize(executable));
             case MINI_BROADCAST -> AdventureUtils.broadcast(MiniMessage.miniMessage().deserialize(executable));
             case MESSAGE -> player.sendMessage(StringUtils.color(executable));

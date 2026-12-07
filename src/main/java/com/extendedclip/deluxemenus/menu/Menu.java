@@ -215,7 +215,7 @@ public class Menu {
         }
 
         menuHolders.remove(holder);
-        lastOpenedMenus.put(player.getUniqueId(), holder.getMenu().orElse(null));
+        holder.getMenu().ifPresentOrElse(menu -> lastOpenedMenus.put(player.getUniqueId(), menu), () -> lastOpenedMenus.remove(player.getUniqueId()));
 
         if (close) {
             final TaskScheduler scheduler = plugin.getScheduler();
@@ -244,7 +244,7 @@ public class Menu {
     }
 
     public static void closeMenu(final @NotNull DeluxeMenus plugin, final @NotNull Player player, final boolean close) {
-        closeMenu(plugin, player, close, true, true);
+        closeMenu(plugin, player, close, false, true);
     }
 
     private boolean hasOpenBypassPerm(final @NotNull Player viewer) {
@@ -414,8 +414,6 @@ public class Menu {
 
             final boolean updatePlaceholders = update;
 
-            holder.getMenu().map(Menu::options).map(MenuOptions::guiOpenCommands).ifPresent(commands -> executeCommands(plugin, viewer, commands, holder));
-
             scheduler.runTask(viewer, () -> {
                 if (options.refresh()) {
                     holder.startRefreshTask();
@@ -427,6 +425,7 @@ public class Menu {
 
                 viewer.openInventory(inventory);
                 menuHolders.add(holder);
+                holder.getMenu().map(Menu::options).map(MenuOptions::guiOpenCommands).ifPresent(commands -> executeCommands(plugin, viewer, commands, holder));
 
                 if (updatePlaceholders) {
                     holder.startUpdatePlaceholdersTask();
