@@ -244,7 +244,7 @@ public class Menu {
     }
 
     public static void closeMenu(final @NotNull DeluxeMenus plugin, final @NotNull Player player, final boolean close) {
-        closeMenu(plugin, player, close, true, true);
+        closeMenu(plugin, player, close, false, true);
     }
 
     private boolean hasOpenBypassPerm(final @NotNull Player viewer) {
